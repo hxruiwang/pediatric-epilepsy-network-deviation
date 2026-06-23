@@ -1,0 +1,39 @@
+project:
+  name: epi-netdev
+  random_state: 42
+  output_dir: results
+
+data:
+  clinical_table: data/clinical.csv
+  outcome_table: data/outcomes.csv
+  network_feature_table: data/network_features.csv
+  longitudinal_feature_table: data/longitudinal_features.csv
+  subject_id_col: subject_id
+  age_col: age
+  sex_col: sex
+
+modalities:
+  structural_connectivity_prefix: sc_
+  functional_connectivity_prefix: fc_
+  morphometric_similarity_prefix: ms_
+  dynamic_state_prefix: dyn_
+  controllability_prefix: ctrl_
+
+outcomes:
+  seizure_freedom: seizure_free_12m
+  drug_resistant_epilepsy: dre_12m
+  cognitive_decline: cognitive_decline_12m
+  longitudinal_fsiq_change: delta_fsiq_12m
+
+modeling:
+  test_size: 0.2
+  n_splits: 5
+  classifier: random_forest
+  n_estimators: 500
+  max_depth: null
+
+subtyping:
+  method: kmeans
+  k_min: 2
+  k_max: 6
+  selected_k: 3
